@@ -1,0 +1,28 @@
+# Security and caching headers for Cloudflare Pages / Netlify.
+#
+# CSP notes:
+# - The sha256 in script-src allows the one inline script on every page:
+#     <script>document.documentElement.classList.add("js");</script>
+#   Changing that script's text by even one character breaks the hash (and the page transition).
+# - CONTACT FORM: when the form is connected (FORM_ENDPOINT in js/main.js), add the form service's
+#   domain to BOTH connect-src and form-action, e.g. https://formspree.io or https://api.web3forms.com
+#
+# Strict-Transport-Security: only takes effect over HTTPS; make sure the site is served on HTTPS
+# (and any subdomains are too) before going live, as browsers will remember it for a year.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-WZRJfWvsnNCPcxzZwvyhovnZGqhZaC+8gPGPRbx6wTk='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000
+
+/images/*
+  Cache-Control: public, max-age=2592000
+
+/css/*
+  Cache-Control: public, max-age=86400
+
+/js/*
+  Cache-Control: public, max-age=86400
